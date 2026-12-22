@@ -1,0 +1,58 @@
+{
+  "name": "Transcribir audio por 0,02 EUR/min",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://micro-proxy-hub.pages.dev/transcripcion/",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer TU_CLAVE_CENTIMO_API"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"audio_url\": \"https://ejemplo.com/audio.mp3\", \"idioma\": \"es\"}"
+      },
+      "id": "a2",
+      "name": "Centimo API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ],
+      "notes": "Sustituye audio_url por tu archivo. Precio previsto 0,02 EUR/min, sin suscripcion. En validacion: la clave aun no se vende."
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Centimo API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "pinData": {}
+}
